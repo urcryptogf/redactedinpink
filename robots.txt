@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://redactedinpink.com/sitemap.xml
