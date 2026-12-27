@@ -95,3 +95,28 @@
 .phone-executable .reopen:focus-visible{outline:2px solid #71314f;outline-offset:-5px}
 .motion-paused .phone-executable .phone{transition:none!important}
 @media(prefers-reduced-motion:reduce){.phone-executable .phone{transition:none!important}}
+/* Open phone display only. The handset, hinge and closed lid keep their existing styles. */
+.phone-executable .phone-face .screen{display:grid;grid-template-rows:24px 25px minmax(0,1fr) 25px;background:#fff0f8;isolation:isolate;transform:translateZ(1px)}
+.phone-executable .phone-face .screen-bar{padding:4px 8px;align-items:center;background:linear-gradient(#ffe5f2,#f5add1);color:#57203e;border-bottom:1px solid #d17ca7;font-size:9px;font-weight:bold;line-height:15px}
+.phone-executable .screen-tabs{display:flex;min-width:0;gap:4px;padding:2px 5px;background:#ffdbed;border-bottom:1px solid #e6a1c5}
+.phone-executable .screen-tabs button{flex:1;min-width:0;margin:0;padding:1px 5px;border:1px solid transparent;border-radius:6px 6px 3px 3px;background:transparent;color:#71314f;font:600 9px/17px var(--mono);white-space:nowrap;cursor:pointer}
+.phone-executable .screen-tabs button[aria-pressed=true]{border-color:#d780ae;background:#fff4fa;box-shadow:inset 0 1px #fff;color:#58213f}
+.phone-executable .screen-tabs button[hidden]{display:none}
+.phone-executable [data-approved-count]{display:inline-block;min-width:15px;padding:0 3px;border-radius:8px;background:#ed9ec5;color:#521c3b;font-size:8px;line-height:13px}
+.phone-executable .phone-face .screen-content{min-height:0;height:auto;max-height:none;min-width:0;overflow-x:hidden;overflow-y:auto;padding:7px 6px 9px;background:radial-gradient(circle at 3px 3px,#f5c5df 0 .65px,transparent .8px) 0 0/10px 10px,#fff0f8;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#d67daa #ffe3f1;scrollbar-gutter:stable;transform:translateZ(1px)}
+.phone-executable .screen-content::-webkit-scrollbar{width:5px}
+.phone-executable .screen-content::-webkit-scrollbar-track{background:#ffe3f1}
+.phone-executable .screen-content::-webkit-scrollbar-thumb{background:#d67daa;border:1px solid #ffe3f1;border-radius:5px}
+.phone-executable .phone-messages{display:flex;flex-direction:column;gap:9px;min-width:0}
+.phone-executable .inbox-note{min-width:0;margin:0 5px 0 0;padding:7px 8px 8px;border:1px solid #db8cb5;border-radius:10px 11px 11px 2px;background:linear-gradient(135deg,#fffafd,#ffe3f1);box-shadow:1px 2px 0 #e6abc9;color:#542039;overflow-wrap:anywhere}
+.phone-executable .inbox-note:nth-child(even){margin:0 0 0 5px;background:linear-gradient(135deg,#ffd6ea,#f6b8d8);border-radius:11px 10px 2px 11px}
+.phone-executable .inbox-note header{display:flex;align-items:center;gap:4px;min-width:0;margin-bottom:5px;color:#762f55;line-height:1.4}
+.phone-executable .inbox-avatar{display:grid;place-items:center;width:16px;height:16px;flex:none;border:1px solid #d680ab;border-radius:50%;background:#ffebf6;color:#a24673;font:13px/1 Georgia,serif}
+.phone-executable .inbox-note header b{flex:1;min-width:0;font:700 9px/1.5 var(--mono);overflow-wrap:anywhere}
+.phone-executable .inbox-note time{flex:none;font:7px/1.4 var(--mono);color:#773552}
+.phone-executable .screen-content .inbox-note p{margin:0;color:#482037;font:10px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.phone-executable .inbox-note-status{display:block;margin-top:7px;padding-top:5px;border-top:1px dotted #cf8aac;color:#783657;font:8px/1.5 var(--mono)}
+.phone-executable .screen-content .inbox-empty{padding:15px 5px;margin:0;color:#76314f;text-align:center;font:10px/1.7 var(--mono)}
+.phone-executable .screen-scroll{display:block;width:100%;min-height:0;margin:0;padding:3px 6px;border:0;border-top:1px solid #d887af;border-radius:0;background:linear-gradient(#ffe3f1,#f3accf);color:#5c2343;font:600 9px/18px var(--mono);text-align:center;box-shadow:inset 0 1px #fff8;cursor:pointer;touch-action:manipulation}
+.phone-executable .screen-scroll:disabled{color:#7b3d5d;cursor:default}
+.phone-executable .screen :focus-visible{outline:2px solid #87335f;outline-offset:-2px}
