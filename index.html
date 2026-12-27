@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Hexr8eqj3mS7q5/K7H1Tmc6ZJGTW9Y+ZwDqPglYBPQw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://guestbook.redactedinpink.com; form-action 'self' https://www.google.com; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-MiVwOYCkbsDNi4bv579o1O0RSDmklUxQ+iuTtmyeilo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://guestbook.redactedinpink.com; form-action 'self' https://www.google.com; object-src 'none'; base-uri 'self'">
 <meta name="description" content="Redacted in Pink — my personal cybersecurity learning journal."><meta name="theme-color" content="#000000"><link rel="preload" as="image" href="assets/launcher-stream-room.png" fetchpriority="high">
 <link rel="preload" as="image" fetchpriority="low" href="assets/crypto-peace.webp"><link rel="preload" as="image" fetchpriority="low" href="assets/crypto-pout.webp"><title>[redacted] in pink ♡</title>
 <link rel="canonical" href="https://redactedinpink.com/"><meta name="robots" content="index,follow"><meta name="referrer" content="strict-origin-when-cross-origin">
@@ -105,7 +105,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:no
 <meta name="twitter:description" content="pink’s personal cybersecurity learning journal and creative portfolio.">
 <meta name="twitter:image" content="https://redactedinpink.com/share-heart.png">
 <meta name="twitter:image:alt" content="a glossy pink heart with a gold crescent moon and pink bow">
-<link rel="stylesheet" href="assets/app-personalities.css?v=phone-inbox-1"></head>
+<link rel="stylesheet" href="assets/app-personalities.css?v=guestbook-replies-1"></head>
 <body class="room-open"><nav class="quick-access" aria-label="Quick access"><a class="skip" href="#desktop-page">Skip to desktop</a><a class="skip text-skip" href="text.html">Open readable text view</a></nav><div tabindex="0" class="heart-scroll" id="heart-scroll" type="button" role="scrollbar" aria-label="Page scroll" aria-controls="journal-page" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="135 195 180 140" aria-hidden="true"><path d="M225 326c-65-38-101-80-78-112 22-32 58-16 78 10 20-26 56-42 78-10 23 32-13 74-78 112Z"/></svg></div>
 <section class="room-entry" id="room-entry" role="main" aria-label="Enter Redacted in Pink">
 
@@ -153,6 +153,7 @@ function renderPhoneInbox(view=phoneScreenView,reset=false){
   const card=document.createElement('article'),header=document.createElement('header'),avatar=document.createElement('span'),name=document.createElement('b'),text=document.createElement('p');card.className='inbox-note';avatar.className='inbox-avatar';avatar.textContent='♡';avatar.setAttribute('aria-hidden','true');name.textContent=note.alias;header.append(avatar,name);
   if(view==='public'&&note.created){const date=new Date(note.created);if(!Number.isNaN(date.getTime())){const stamp=document.createElement('time');stamp.dateTime=note.created;stamp.textContent=date.toLocaleDateString(undefined,{month:'short',day:'numeric'});header.append(stamp);}}
   text.textContent=note.message;card.append(header,text);
+  if(view==='public'&&note.reply&&typeof note.reply.message==='string'&&note.reply.message){const reply=document.createElement('section'),signature=document.createElement('b'),replyText=document.createElement('p');reply.className='inbox-owner-reply';reply.setAttribute('aria-label','Reply from crypto');signature.textContent='crypto ♡';replyText.textContent=note.reply.message;reply.append(signature,replyText);card.append(reply);}
   if(view==='last'){const status=document.createElement('small');status.className='inbox-note-status';status.textContent=note.pending?'awaiting approval ♡':'unsaved preview';card.append(status);}
   phoneMessageList.append(card);
  });
